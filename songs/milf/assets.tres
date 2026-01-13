@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SongAssets" load_steps=5 format=4 uid="uid://ddafw62uqdn8r"]
+
+[ext_resource type="Script" uid="uid://dk2lxfhv5lvf4" path="res://scripts/resources/song_assets.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://k5kk5imwlca6" path="res://scenes/game/assets/characters/pike.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bb8w5jbfyil5c" path="res://scenes/game/assets/characters/lane.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://d2phb2ryoy2bb" path="res://scenes/game/assets/stages/DREAMSFactory.tscn" id="4"]
+
+[resource]
+script = ExtResource("1")
+player = ExtResource("3")
+spectator = null
+opponent = ExtResource("2")
+stage = ExtResource("4")
+hud = null
+hud_skin = null
+player_skin = null
+opponent_skin = null
+scripts = []
+metadata/_custom_type_script = ExtResource("1")

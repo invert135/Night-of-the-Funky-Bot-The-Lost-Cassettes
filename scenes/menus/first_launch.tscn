@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=4 uid="uid://dasf7d5k8p30f"]
+
+[ext_resource type="Script" uid="uid://hukwrwmjwblw" path="res://scenes/menus/first_launch.gd" id="1"]
+[ext_resource type="Script" uid="uid://b6ydf4mbyjiwc" path="res://scenes/interface/alphabet.gd" id="2"]
+
+[node name="first_launch" type="Node2D"]
+position = Vector2(640, 360)
+script = ExtResource("1")
+
+[node name="main_label" type="Node2D" parent="."]
+position = Vector2(0, -64)
+script = ExtResource("2")
+text = "Hey! It seems this
+is your first time!
+
+Would you like to
+change your settings
+before playing?"
+centered = true
+no_offset = true
+horizontal_alignment = "Center"
+
+[node name="yes" type="Node2D" parent="."]
+position = Vector2(-180, 240)
+script = ExtResource("2")
+text = "sure"
+centered = true
+no_offset = true
+horizontal_alignment = "Center"
+
+[node name="no" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(180, 240)
+script = ExtResource("2")
+text = "nope"
+centered = true
+no_offset = true
+horizontal_alignment = "Right"

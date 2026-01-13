@@ -1,0 +1,15 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://drrr7w8gl0kxg"
+path="res://.godot/imported/MunroNarrow-vaO4.ttf-50de86bcabbd739aee83a884dbb9af2f.fontdata"
+
+[deps]
+
+source_file="res://resources/fonts/MunroNarrow-vaO4.ttf"
+dest_files=["res://.godot/imported/MunroNarrow-vaO4.ttf-50de86bcabbd739aee83a884dbb9af2f.fontdata"]
+
+[params]
+
+dummy_value_ignore_me=0

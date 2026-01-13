@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SongMetadata" load_steps=2 format=4 uid="uid://b3fq42754nm2l"]
+
+[ext_resource type="Script" uid="uid://3bi6wwv6us1w" path="res://scripts/resources/song_metadata.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = &"Darnell BF Mix"
+authors = []
+metadata/_custom_type_script = ExtResource("1")

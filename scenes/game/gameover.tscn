@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=4 uid="uid://c05dah5aarqg8"]
+
+[ext_resource type="Script" uid="uid://dxe2rk2ymwaek" path="res://scenes/game/gameover.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://dj3krjnstguwg" path="res://resources/music/game/gameover_theme.ogg" id="2"]
+[ext_resource type="AudioStream" uid="uid://m36stqbwyc5k" path="res://resources/sfx/game/gameover/on_death.ogg" id="3"]
+[ext_resource type="AudioStream" uid="uid://cglpk5tuq0rha" path="res://resources/sfx/game/gameover/retry.ogg" id="4"]
+[ext_resource type="VideoStream" uid="uid://6jxbt142o25i" path="res://resources/videos/cutscenes/death.mp4" id="5"]
+
+[node name="gameover" type="Node2D"]
+script = ExtResource("1")
+
+[node name="camera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(640, 360)
+position_smoothing_speed = 2.4
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2")
+bus = &"Music"
+parameters/looping = true
+
+[node name="on_death" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3")
+bus = &"SFX"
+parameters/looping = false
+
+[node name="retry" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4")
+bus = &"SFX"
+parameters/looping = false
+
+[node name="secret" type="CanvasLayer" parent="."]
+layer = 128
+
+[node name="player" type="VideoStreamPlayer" parent="secret"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("5")
+volume_db = 23.999998
+expand = true
+bus = &"Music"
+
+[connection signal="finished" from="secret/player" to="." method="_ready"]

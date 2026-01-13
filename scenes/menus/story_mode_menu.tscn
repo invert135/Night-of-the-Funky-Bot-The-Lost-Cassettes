@@ -1,0 +1,337 @@
+[gd_scene load_steps=34 format=4 uid="uid://dcf86iwg6mn3d"]
+
+[ext_resource type="Script" uid="uid://df3do7nvg4as7" path="res://scenes/menus/story_mode_menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://biyw4kjst44k1" path="res://resources/2dSprites/menus/spr_menuSeparator.png" id="2"]
+[ext_resource type="FontFile" uid="uid://cxsoca35lv05t" path="res://resources/fonts/Munro-2LYe.ttf" id="3"]
+[ext_resource type="Script" uid="uid://bfydji5l6juhk" path="res://scenes/menus/story_menu/props_container.gd" id="4"]
+[ext_resource type="Script" uid="uid://ceghwb3yjt8wp" path="res://scenes/menus/story_menu/songs_label.gd" id="5"]
+[ext_resource type="Script" uid="uid://bp07frgyvgscl" path="res://scenes/menus/story_menu/weeks.gd" id="6"]
+[ext_resource type="Texture2D" uid="uid://ca0s1o8m4jrpq" path="res://resources/images/menus/story_menu/week_sprites/thecontest.png" id="7"]
+[ext_resource type="Script" uid="uid://btmma2a3qu1e6" path="res://scenes/menus/story_menu/week_node.gd" id="8"]
+[ext_resource type="PackedScene" uid="uid://cl6aifhbol57q" path="res://scenes/menus/story_menu/props/bf.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://cl7yrf3lorcat" path="res://scenes/menus/story_menu/props/lane.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://dltbn2kviddy8" path="res://scenes/menus/story_menu/props/gf.tscn" id="11"]
+[ext_resource type="Script" uid="uid://cy73q76dmhvie" path="res://scripts/menus/story_week_props.gd" id="12"]
+[ext_resource type="Texture2D" uid="uid://dwnwdwd3a5kpr" path="res://resources/images/menus/story_menu/week_sprites/abadchoice.png" id="13"]
+[ext_resource type="PackedScene" uid="uid://c65jlsfip0hvv" path="res://scenes/menus/story_menu/props/lanePlayer.tscn" id="14"]
+[ext_resource type="PackedScene" uid="uid://dwbqq1au3oj6u" path="res://scenes/menus/story_menu/props/pike.tscn" id="15"]
+[ext_resource type="Script" uid="uid://df2o86ah3b60w" path="res://scripts/resources/difficulty_map.gd" id="16"]
+[ext_resource type="Texture2D" uid="uid://cajqhxf01otxd" path="res://resources/images/menus/story_menu/week_sprites/novoice.png" id="17"]
+[ext_resource type="PackedScene" uid="uid://yijdpiqyk0xb" path="res://scenes/menus/story_menu/props/karu.tscn" id="18"]
+[ext_resource type="Texture2D" uid="uid://ldnqr15co14w" path="res://resources/images/menus/story_menu/week_sprites/faraway.png" id="19"]
+[ext_resource type="PackedScene" uid="uid://c5lboi3bwvyr0" path="res://scenes/menus/story_menu/props/spame.tscn" id="20"]
+[ext_resource type="Script" uid="uid://y50dwtv7v34j" path="res://scenes/menus/story_menu/difficulties.gd" id="21"]
+[ext_resource type="Texture2D" uid="uid://bsjowh7qqed78" path="res://resources/images/menus/story_menu/difficulty_sprites/normal.png" id="22"]
+[ext_resource type="Script" uid="uid://xcwf8fppek0h" path="res://scripts/animated_sprite.gd" id="23"]
+[ext_resource type="SpriteFrames" path="res://resources/images/menus/story_menu/interface/arrows.res" id="24"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kq7xu"]
+font = ExtResource("3")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_uaspw"]
+font = ExtResource("3")
+font_size = 40
+font_color = Color(0.929688, 0.403107, 0.625258, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_c4fjc"]
+font = ExtResource("3")
+font_size = 40
+font_color = Color(0.929688, 0.403107, 0.625258, 1)
+
+[sub_resource type="Resource" id="Resource_imiqu"]
+script = ExtResource("12")
+left = ExtResource("10")
+center = ExtResource("9")
+right = ExtResource("11")
+backdrop = null
+
+[sub_resource type="Resource" id="Resource_ru6mx"]
+script = ExtResource("12")
+left = ExtResource("15")
+center = ExtResource("14")
+right = null
+backdrop = null
+
+[sub_resource type="Resource" id="Resource_81ca5"]
+script = ExtResource("16")
+mapping = {
+&"erect": &"_erect",
+&"nightmare": &"_erect"
+}
+
+[sub_resource type="Resource" id="Resource_5noim"]
+script = ExtResource("12")
+left = ExtResource("18")
+center = ExtResource("9")
+right = ExtResource("11")
+backdrop = null
+
+[sub_resource type="Resource" id="Resource_4twhc"]
+script = ExtResource("12")
+left = ExtResource("20")
+center = ExtResource("9")
+right = null
+backdrop = null
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_krbt3"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="story_mode_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+metadata/_edit_lock_ = true
+
+[node name="background_color" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.0666667, 0.0980392, 1)
+
+[node name="week_color" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 140.0
+offset_bottom = -352.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.843137, 1, 1)
+
+[node name="spr_menu_separator" type="Sprite2D" parent="."]
+position = Vector2(696, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("2")
+
+[node name="top_bar" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 56.0
+grow_horizontal = 2
+
+[node name="high_score" type="Label" parent="top_bar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = 631.0
+grow_vertical = 2
+text = "High Score: N/A"
+label_settings = SubResource("LabelSettings_kq7xu")
+vertical_alignment = 1
+
+[node name="week_name" type="Label" parent="top_bar"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -649.0
+offset_right = -16.0
+grow_horizontal = 0
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_kq7xu")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="props" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(640, 256)
+script = ExtResource("4")
+
+[node name="backdrop" type="Node2D" parent="props"]
+
+[node name="left" type="Node2D" parent="props"]
+position = Vector2(-464, 108)
+
+[node name="center" type="Node2D" parent="props"]
+position = Vector2(128, 108)
+
+[node name="right" type="Node2D" parent="props"]
+position = Vector2(360, 108)
+
+[node name="bottom" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -340.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="songs" type="Control" parent="bottom"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 376.0
+grow_vertical = 2
+
+[node name="top_label" type="Label" parent="bottom/songs"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -4.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "Songs"
+label_settings = SubResource("LabelSettings_uaspw")
+horizontal_alignment = 1
+
+[node name="songs_label" type="Label" parent="bottom/songs"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -288.0
+offset_right = -4.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_c4fjc")
+horizontal_alignment = 1
+vertical_alignment = 1
+max_lines_visible = 8
+script = ExtResource("5")
+
+[node name="timer" type="Timer" parent="bottom/songs/songs_label"]
+wait_time = 0.5
+autostart = true
+
+[node name="weeks" type="Control" parent="bottom"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -264.0
+offset_top = 16.0
+offset_right = 200.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6")
+
+[node name="tutorial" type="TextureRect" parent="bottom/weeks"]
+layout_mode = 2
+offset_right = 456.0
+offset_bottom = 82.0
+grow_horizontal = 2
+texture = ExtResource("7")
+stretch_mode = 5
+script = ExtResource("8")
+songs = PackedStringArray("bopeebo", "dad_battle", "fresh", "satin_panties")
+difficulties = PackedStringArray("easy", "normal", "hard")
+display_name = &"Easy Monay!"
+props = SubResource("Resource_imiqu")
+
+[node name="week_1" type="TextureRect" parent="bottom/weeks"]
+layout_mode = 2
+offset_top = 90.0
+offset_right = 456.0
+offset_bottom = 179.0
+grow_horizontal = 2
+texture = ExtResource("13")
+stretch_mode = 5
+script = ExtResource("8")
+songs = PackedStringArray("milf")
+difficulties = PackedStringArray("easy", "normal", "hard")
+display_name = &"Forced to Dream..."
+props = SubResource("Resource_ru6mx")
+difficulty_suffixes = SubResource("Resource_81ca5")
+
+[node name="week_4" type="TextureRect" parent="bottom/weeks"]
+layout_mode = 2
+offset_top = 191.0
+offset_right = 456.0
+offset_bottom = 280.0
+grow_horizontal = 2
+texture = ExtResource("17")
+stretch_mode = 5
+script = ExtResource("8")
+songs = PackedStringArray("tutorial", "premonition")
+difficulties = PackedStringArray("easy", "normal", "hard")
+display_name = &"A Desperate Bird"
+props = SubResource("Resource_5noim")
+difficulty_suffixes = SubResource("Resource_81ca5")
+
+[node name="week_5" type="TextureRect" parent="bottom/weeks"]
+layout_mode = 2
+offset_left = -40.0
+offset_top = 296.0
+offset_right = 496.0
+offset_bottom = 385.0
+grow_horizontal = 2
+texture = ExtResource("19")
+stretch_mode = 5
+script = ExtResource("8")
+songs = PackedStringArray("high")
+difficulties = PackedStringArray("easy", "normal", "hard")
+display_name = &"The Final Destination"
+props = SubResource("Resource_4twhc")
+difficulty_suffixes = SubResource("Resource_81ca5")
+
+[node name="difficulties" type="Control" parent="bottom"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -432.0
+offset_right = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("21")
+
+[node name="difficulty" type="Sprite2D" parent="bottom/difficulties"]
+position = Vector2(220, 132)
+texture = ExtResource("22")
+
+[node name="animated" type="AnimatedSprite2D" parent="bottom/difficulties/difficulty"]
+visible = false
+sprite_frames = SubResource("SpriteFrames_krbt3")
+animation = &"idle"
+script = ExtResource("23")
+
+[node name="left_arrow" type="AnimatedSprite2D" parent="bottom/difficulties"]
+position = Vector2(32, 132)
+sprite_frames = ExtResource("24")
+animation = &"leftIdle"
+script = ExtResource("23")
+
+[node name="right_arrow" type="AnimatedSprite2D" parent="bottom/difficulties"]
+position = Vector2(408, 132)
+sprite_frames = ExtResource("24")
+animation = &"rightIdle"
+script = ExtResource("23")
+
+[connection signal="timeout" from="bottom/songs/songs_label/timer" to="bottom/songs/songs_label" method="_tick"]

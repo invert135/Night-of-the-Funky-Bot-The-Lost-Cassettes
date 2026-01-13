@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SongAssets" load_steps=3 format=4 uid="uid://y8bpsvcnfi6"]
+
+[ext_resource type="Script" uid="uid://dk2lxfhv5lvf4" path="res://scripts/resources/song_assets.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b0ncnnsgbxk5t" path="res://scenes/game/assets/stages/test_lane.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+player = null
+spectator = null
+opponent = null
+stage = ExtResource("2")
+hud = null
+hud_skin = null
+player_skin = null
+opponent_skin = null
+scripts = []

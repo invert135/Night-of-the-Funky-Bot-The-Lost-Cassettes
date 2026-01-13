@@ -1,0 +1,30 @@
+[
+  {
+	"Name": "lane",
+	"Text": "Are you a criminal or something? Why do you have a gun? Wait... A mic too? I'm confused.",
+  },
+  {
+	"Name": "pico",
+	"Text": "Eh I just have the gun for emergencies, you never know who you might run into. As for the mic...",
+  },
+  {
+	"Name": "lane",
+	"Text": "Wait, are you also going to join that singing contest at the night club nearby?",
+  },
+  {
+	"Name": "pico",
+	"Text": "You got that right.",
+  },
+  {
+	"Name": "lane",
+	"Text": "How about we practice for a bit? My stupid creator sent me there because there's a lot of money involved or something like that.",
+  },
+  {
+	"Name": "lane",
+	"Text": "Don't worry about the backing track, I can generate one real quick.",
+  },
+  {
+	"Name": "pico",
+	"Text": "Eh, sure, why the hell not.",
+  },
+]

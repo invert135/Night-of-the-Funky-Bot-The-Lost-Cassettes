@@ -1,0 +1,197 @@
+[gd_scene load_steps=21 format=4 uid="uid://b0ncnnsgbxk5t"]
+
+[ext_resource type="Script" uid="uid://dnotkjb8wiwly" path="res://scenes/game/assets/stages/jetCity.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dousbirbnws14" path="res://resources/2dSprites/jet_city/Stars.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dymffe2le1khw" path="res://resources/2dSprites/jet_city/buildings.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://83k43p46k28b" path="res://resources/2dSprites/jet_city/jetCityForeground.png" id="4"]
+[ext_resource type="Script" uid="uid://dvnwbtnvi747m" path="res://scenes/game/assets/stages/character_preview.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://cy6h6krg6drrs" path="res://resources/2dSprites/jet_city/lampLight.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://brtg6afq6aihq" path="res://resources/2dSprites/jet_city/spr_nixWalk.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dtikiorvm3yqx" path="res://resources/2dSprites/jet_city/spr_policeCar.png" id="8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyh24"]
+atlas = ExtResource("7")
+region = Rect2(0, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwb66"]
+atlas = ExtResource("7")
+region = Rect2(32, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii6fb"]
+atlas = ExtResource("7")
+region = Rect2(64, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3iqf"]
+atlas = ExtResource("7")
+region = Rect2(96, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80gjb"]
+atlas = ExtResource("7")
+region = Rect2(0, 36, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0etib"]
+atlas = ExtResource("7")
+region = Rect2(32, 36, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bmup"]
+atlas = ExtResource("7")
+region = Rect2(64, 36, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ve2kq"]
+atlas = ExtResource("7")
+region = Rect2(96, 36, 32, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_545nq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyh24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwb66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii6fb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3iqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80gjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0etib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bmup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ve2kq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 17.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_545nq"]
+atlas = ExtResource("8")
+region = Rect2(0, 0, 82, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0k75"]
+atlas = ExtResource("8")
+region = Rect2(82, 0, 82, 51)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0hq7h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_545nq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0k75")
+}],
+"loop": true,
+"name": &"default",
+"speed": 17.0
+}]
+
+[node name="stage" type="Node2D" node_paths=PackedStringArray("initialPosition")]
+script = ExtResource("1")
+initialPosition = NodePath("InitialPosition")
+camera_speed = 1.5
+
+[node name="backdrop" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+
+[node name="sprite" type="Sprite2D" parent="backdrop"]
+position = Vector2(416, 248)
+texture = ExtResource("2")
+centered = false
+
+[node name="backdrop_2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.35, 0.35)
+
+[node name="sprite" type="Sprite2D" parent="backdrop_2"]
+position = Vector2(-120, 128)
+texture = ExtResource("3")
+centered = false
+
+[node name="front" type="Sprite2D" parent="."]
+position = Vector2(-80, -15)
+texture = ExtResource("4")
+centered = false
+
+[node name="player" type="Marker2D" parent="."]
+position = Vector2(312, 296)
+scale = Vector2(-1, 1)
+script = ExtResource("5")
+character_path = "uid://bb88liprptowk"
+flipped = true
+
+[node name="opponent" type="Marker2D" parent="."]
+position = Vector2(176, 296)
+script = ExtResource("5")
+character_path = "uid://bb8w5jbfyil5c"
+
+[node name="spectator" type="Marker2D" parent="."]
+position = Vector2(248, 253)
+scale = Vector2(1e-05, 1e-05)
+script = ExtResource("5")
+character_path = "uid://bragoy3tisav2"
+
+[node name="InitialPosition" type="Marker2D" parent="."]
+position = Vector2(246, 246)
+
+[node name="point_light_2d" type="PointLight2D" parent="."]
+position = Vector2(120, 208)
+scale = Vector2(0.380859, 0.380859)
+color = Color(1, 0.890196, 0.282353, 1)
+energy = 2.74
+texture = ExtResource("6")
+offset = Vector2(0, 2.5)
+
+[node name="point_light_2d_2" type="PointLight2D" parent="."]
+position = Vector2(160, 208)
+scale = Vector2(0.380859, 0.380859)
+color = Color(1, 0.890196, 0.282353, 1)
+energy = 2.74
+texture = ExtResource("6")
+offset = Vector2(0, 2.5)
+
+[node name="point_light_2d_3" type="PointLight2D" parent="."]
+position = Vector2(331.5, 207.548)
+scale = Vector2(0.380859, 0.380859)
+color = Color(1, 0.890196, 0.282353, 1)
+energy = 2.74
+texture = ExtResource("6")
+offset = Vector2(0, 2.5)
+
+[node name="point_light_2d_4" type="PointLight2D" parent="."]
+position = Vector2(371.5, 207.548)
+scale = Vector2(0.380859, 0.380859)
+color = Color(1, 0.890196, 0.282353, 1)
+energy = 2.74
+texture = ExtResource("6")
+offset = Vector2(0, 2.5)
+
+[node name="color_rect" type="ColorRect" parent="."]
+visible = false
+offset_left = -208.0
+offset_top = -128.0
+offset_right = 936.0
+offset_bottom = 496.0
+color = Color(0, 0, 0, 1)
+
+[node name="nix" type="AnimatedSprite2D" parent="."]
+z_index = 1
+position = Vector2(-108, 307)
+sprite_frames = SubResource("SpriteFrames_545nq")
+autoplay = "default"
+frame_progress = 0.769834
+
+[node name="PoliceCar" type="AnimatedSprite2D" parent="."]
+z_index = 1
+position = Vector2(-195, 303)
+sprite_frames = SubResource("SpriteFrames_0hq7h")
+autoplay = "default"
+frame_progress = 0.170391

@@ -1,0 +1,87 @@
+[gd_scene load_steps=6 format=4 uid="uid://bq5w8uwxkmeh4"]
+
+[ext_resource type="Script" uid="uid://bxjy31p21fcri" path="res://scripts/game/cutscenes/lane_story_end.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://csoq8yr0nq1oe" path="res://resources/2dSprites/lane/laneStoryModeLoss.png" id="2"]
+
+[sub_resource type="Animation" id="Animation_wngqj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lane_story_mode_loss:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("color_rect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_iuw6n"]
+resource_name = "animationStart"
+length = 8.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lane_story_mode_loss:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.23333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("color_rect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(5.43, 7.21),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_air4r"]
+_data = {
+&"RESET": SubResource("Animation_wngqj"),
+&"animationStart": SubResource("Animation_iuw6n")
+}
+
+[node name="lane_story_end" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="lane_story_mode_loss" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("2")
+centered = false
+
+[node name="color_rect" type="ColorRect" parent="."]
+offset_right = 1288.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0)
+
+[node name="animation_player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_air4r")
+}
+autoplay = "animationStart"
+
+[connection signal="animation_finished" from="animation_player" to="." method="_on_animation_player_animation_finished"]

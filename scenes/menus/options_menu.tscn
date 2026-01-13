@@ -1,0 +1,155 @@
+[gd_scene load_steps=14 format=4 uid="uid://3daku38i1a50"]
+
+[ext_resource type="Script" uid="uid://b81xaok1c5hyh" path="res://scenes/menus/options_menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://n6cyf8g7teul" path="res://resources/images/menus/main_menu/menubackgroundKaruLaneBlue.png" id="2"]
+[ext_resource type="Script" uid="uid://plhr68emm461" path="res://scenes/menus/options/category.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://dl2ws5fsuesd1" path="res://scenes/menus/options/sections/gameplay.tscn" id="4"]
+[ext_resource type="SpriteFrames" uid="uid://cj0jy6n6yu2tf" path="res://resources/images/menus/options/categories.res" id="5"]
+[ext_resource type="Script" uid="uid://xcwf8fppek0h" path="res://scripts/animated_sprite.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://w4x38w0bt6n1" path="res://scenes/menus/options/sections/interface.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://jmkjkp1jvkpj" path="res://scenes/menus/options/sections/performance.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://dd76grrhumccf" path="res://scenes/menus/options/sections/sound.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://drcqw4es4j7q4" path="res://scenes/menus/options/sections/accessibility.tscn" id="10"]
+[ext_resource type="Script" uid="uid://b6ydf4mbyjiwc" path="res://scenes/interface/alphabet.gd" id="11"]
+[ext_resource type="SpriteFrames" uid="uid://wifv2wsiwcum" path="res://resources/images/menus/main_menu/buttons.res" id="12"]
+[ext_resource type="Script" uid="uid://y6vnycva8tfq" path="res://scenes/menus/options/title_sprite.gd" id="13"]
+
+[node name="options_menu" type="Node2D"]
+script = ExtResource("1")
+
+[node name="backdrop" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("2")
+
+[node name="interface" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="categories" type="HBoxContainer" parent="interface"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -75.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="gameplay" type="Control" parent="interface/categories"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+script = ExtResource("3")
+category = ExtResource("4")
+
+[node name="sprite" type="AnimatedSprite2D" parent="interface/categories/gameplay"]
+position = Vector2(75, 75)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"gameplay"
+frame_progress = 0.365361
+script = ExtResource("6")
+playing = true
+
+[node name="interface" type="Control" parent="interface/categories"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+script = ExtResource("3")
+category = ExtResource("7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="interface/categories/interface"]
+position = Vector2(75, 75)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"interface"
+frame_progress = 0.365361
+script = ExtResource("6")
+playing = true
+
+[node name="performance" type="Control" parent="interface/categories"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+script = ExtResource("3")
+category = ExtResource("8")
+
+[node name="sprite" type="AnimatedSprite2D" parent="interface/categories/performance"]
+position = Vector2(75, 75)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"performance"
+frame_progress = 0.365361
+script = ExtResource("6")
+playing = true
+
+[node name="sound" type="Control" parent="interface/categories"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+script = ExtResource("3")
+category = ExtResource("9")
+
+[node name="sprite" type="AnimatedSprite2D" parent="interface/categories/sound"]
+position = Vector2(75, 75)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"sound"
+frame_progress = 0.365361
+script = ExtResource("6")
+playing = true
+
+[node name="accessibility" type="Control" parent="interface/categories"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+script = ExtResource("3")
+category = ExtResource("10")
+
+[node name="sprite" type="AnimatedSprite2D" parent="interface/categories/accessibility"]
+position = Vector2(75, 75)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"accessibility"
+frame_progress = 0.365361
+script = ExtResource("6")
+playing = true
+
+[node name="section" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(1920, 360)
+
+[node name="bar_background" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="section_label" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(640, 64)
+script = ExtResource("11")
+text = "Gameplay"
+centered = true
+
+[node name="options_label" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(163, 48)
+scale = Vector2(0.6, 0.6)
+sprite_frames = ExtResource("12")
+animation = &"options idle"
+frame_progress = 0.148302
+script = ExtResource("13")
+playing = true

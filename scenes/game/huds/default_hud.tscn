@@ -1,0 +1,242 @@
+[gd_scene load_steps=22 format=4 uid="uid://cr0c14kq4sye1"]
+
+[ext_resource type="Script" uid="uid://cuh3v6jw2ti70" path="res://scenes/game/huds/default_hud.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://3diy2p3nknpi" path="res://scenes/game/note_fields/4_lanes.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bx6f5ldidoswy" path="res://scenes/game/notes/note_splash.tscn" id="3"]
+[ext_resource type="Script" uid="uid://nb701n0rtr0l" path="res://scenes/game/health_bar.gd" id="4"]
+[ext_resource type="FontFile" uid="uid://cxsoca35lv05t" path="res://resources/fonts/Munro-2LYe.ttf" id="5"]
+[ext_resource type="Texture2D" uid="uid://cn6fmp8et8ktw" path="res://resources/images/game/skins/default/ratings/marvelous.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://8vrx30y0c3im" path="res://resources/images/game/skins/default/combo/numbersPixel.png" id="7"]
+[ext_resource type="FontFile" uid="uid://oduwp7qlyk5" path="res://resources/fonts/DigitalDisco.ttf" id="8"]
+[ext_resource type="Script" uid="uid://ebr3nrqirlyd" path="res://scripts/game/ratings_calculator.gd" id="9"]
+[ext_resource type="Script" uid="uid://dp70bbdhoqpo0" path="res://scripts/game/rating.gd" id="10"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vjxi"]
+bg_color = Color(0.529412, 0.545098, 0.545098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sakno"]
+bg_color = Color(0.905882, 0.92549, 0.933333, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wblnk"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ku58i"]
+font = ExtResource("5")
+font_size = 10
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6egcm"]
+font = ExtResource("5")
+font_size = 10
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_odcbh"]
+font = ExtResource("8")
+font_size = 32
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_ybh81"]
+script = ExtResource("10")
+name = &"shit"
+timing = 166.66
+score = 50
+health = 0.0
+
+[sub_resource type="Resource" id="Resource_2xl48"]
+script = ExtResource("10")
+name = &"bad"
+timing = 135.0
+score = 100
+health = 0.25
+
+[sub_resource type="Resource" id="Resource_u7x50"]
+script = ExtResource("10")
+name = &"good"
+timing = 90.0
+score = 200
+health = 0.75
+
+[sub_resource type="Resource" id="Resource_jbop4"]
+script = ExtResource("10")
+name = &"sick"
+timing = 45.0
+score = 350
+health = 1.0
+
+[sub_resource type="Resource" id="Resource_aj00i"]
+script = ExtResource("10")
+name = &"marvelous"
+timing = 22.5
+score = 350
+health = 2.5
+
+[node name="hud" type="Node2D"]
+position = Vector2(640, 360)
+script = ExtResource("1")
+
+[node name="note_fields" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -248)
+
+[node name="opponent" parent="note_fields" instance=ExtResource("2")]
+position = Vector2(-300, 0)
+default_note_splash = ExtResource("3")
+
+[node name="player" parent="note_fields" instance=ExtResource("2")]
+position = Vector2(300, 0)
+takes_input = true
+side = 1
+default_note_splash = ExtResource("3")
+
+[node name="health_bar" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 285)
+script = ExtResource("4")
+
+[node name="bar" type="ProgressBar" parent="health_bar"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -37.0
+offset_right = 320.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_7vjxi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sakno")
+value = 50.0
+fill_mode = 1
+show_percentage = false
+
+[node name="outline" type="Panel" parent="health_bar/bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wblnk")
+
+[node name="icons" type="Node2D" parent="health_bar"]
+position = Vector2(0, -29)
+
+[node name="score_label" type="Label" parent="health_bar"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -521.0
+offset_top = 19.0
+offset_right = -261.0
+offset_bottom = 123.0
+grow_horizontal = 2
+scale = Vector2(4, 4)
+text = "Score:0 - Misses:0 - Accuracy:N/A (N/A)
+"
+label_settings = SubResource("LabelSettings_ku58i")
+horizontal_alignment = 1
+
+[node name="rating_container" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-74, -32)
+
+[node name="rating" type="Sprite2D" parent="rating_container"]
+position = Vector2(-128, -57)
+scale = Vector2(4, 4)
+texture = ExtResource("6")
+centered = false
+
+[node name="combo" type="Node2D" parent="rating_container"]
+position = Vector2(-45, 75)
+scale = Vector2(0.5, 0.5)
+
+[node name="1" type="Sprite2D" parent="rating_container/combo"]
+position = Vector2(-134, -80)
+scale = Vector2(8, 8)
+texture = ExtResource("7")
+centered = false
+hframes = 10
+
+[node name="2" type="Sprite2D" parent="rating_container/combo"]
+position = Vector2(10, -80)
+scale = Vector2(8, 8)
+texture = ExtResource("7")
+centered = false
+hframes = 10
+
+[node name="3" type="Sprite2D" parent="rating_container/combo"]
+position = Vector2(154, -80)
+scale = Vector2(8, 8)
+texture = ExtResource("7")
+centered = false
+hframes = 10
+
+[node name="4" type="Sprite2D" parent="rating_container/combo"]
+visible = false
+position = Vector2(298, -80)
+scale = Vector2(8, 8)
+texture = ExtResource("7")
+centered = false
+hframes = 10
+
+[node name="5" type="Sprite2D" parent="rating_container/combo"]
+visible = false
+position = Vector2(442, -80)
+scale = Vector2(8, 8)
+texture = ExtResource("7")
+centered = false
+hframes = 10
+
+[node name="difference_label" type="Label" parent="rating_container"]
+offset_left = -104.0
+offset_top = 140.0
+offset_right = -49.0
+offset_bottom = 153.0
+scale = Vector2(4, 4)
+text = "0ms"
+label_settings = SubResource("LabelSettings_6egcm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="countdown_container" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="song_label" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0.74902)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1264.0
+offset_top = -350.0
+offset_right = 16.0
+offset_bottom = -286.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+text = "Test • [NORMAL]"
+label_settings = SubResource("LabelSettings_odcbh")
+horizontal_alignment = 1
+
+[node name="ratings_calculator" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("9")
+ratings = [SubResource("Resource_ybh81"), SubResource("Resource_2xl48"), SubResource("Resource_u7x50"), SubResource("Resource_jbop4"), SubResource("Resource_aj00i")]

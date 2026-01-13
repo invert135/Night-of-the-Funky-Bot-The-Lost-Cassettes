@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SongAssets" load_steps=6 format=4 uid="uid://b0txcqm6k7pki"]
+
+[ext_resource type="Script" uid="uid://dk2lxfhv5lvf4" path="res://scripts/resources/song_assets.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cdxxht68lxv1a" path="res://scenes/game/assets/characters/mom.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://ctwq5qb8rpv66" path="res://scenes/game/assets/characters/bf-car.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://cfd0vee7ua8k7" path="res://scenes/game/assets/characters/gf-car.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://dvw6bjqx07lwq" path="res://scenes/game/assets/stages/limo_erect.tscn" id="5"]
+
+[resource]
+script = ExtResource("1")
+player = ExtResource("3")
+spectator = ExtResource("4")
+opponent = ExtResource("2")
+stage = ExtResource("5")
+hud = null
+hud_skin = null
+player_skin = null
+opponent_skin = null
+scripts = []
+metadata/_custom_type_script = ExtResource("1")

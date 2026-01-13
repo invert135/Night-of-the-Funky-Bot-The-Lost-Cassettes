@@ -1,0 +1,175 @@
+[gd_scene load_steps=14 format=4 uid="uid://bx6cho383kxmq"]
+
+[ext_resource type="Script" uid="uid://bahoqyuixiueq" path="res://scenes/game/assets/stages/stageMiku.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dousbirbnws14" path="res://resources/2dSprites/jet_city/Stars.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dymffe2le1khw" path="res://resources/2dSprites/jet_city/buildings.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://3n3f0po1hlb0" path="res://resources/2dSprites/stageMiku/spr_stage.png" id="4"]
+[ext_resource type="Script" uid="uid://dvnwbtnvi747m" path="res://scenes/game/assets/stages/character_preview.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://c3c85t5b44rat" path="res://resources/2dSprites/stageMiku/spr_audience.png" id="6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3bgr"]
+atlas = ExtResource("6")
+region = Rect2(0, 0, 278, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_de0jq"]
+atlas = ExtResource("6")
+region = Rect2(278, 0, 278, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rvnx1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3bgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_de0jq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_r3bgr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("color_rect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("color_rect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_1mvcn"]
+resource_name = "opener"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("color_rect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.53333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_de0jq"]
+resource_name = "opener_2"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("color_rect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("color_rect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_de0jq"]
+_data = {
+&"RESET": SubResource("Animation_r3bgr"),
+&"opener": SubResource("Animation_1mvcn"),
+&"opener_2": SubResource("Animation_de0jq")
+}
+
+[node name="stage" type="Node2D"]
+script = ExtResource("1")
+camera_speed = 1.5
+
+[node name="backdrop" type="Parallax2D" parent="."]
+visible = false
+scroll_scale = Vector2(0, 0)
+
+[node name="sprite" type="Sprite2D" parent="backdrop"]
+position = Vector2(416, 248)
+texture = ExtResource("2")
+centered = false
+
+[node name="backdrop_2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.35, 0.35)
+
+[node name="sprite" type="Sprite2D" parent="backdrop_2"]
+visible = false
+position = Vector2(-120, 128)
+texture = ExtResource("3")
+centered = false
+
+[node name="front" type="Sprite2D" parent="."]
+position = Vector2(-72, -88)
+texture = ExtResource("4")
+centered = false
+
+[node name="player" type="Marker2D" parent="."]
+position = Vector2(246, 288)
+scale = Vector2(-1, 1)
+script = ExtResource("5")
+character_path = "uid://b6l34ywoq0tca"
+flipped = true
+
+[node name="opponent" type="Marker2D" parent="."]
+position = Vector2(176, 5424)
+script = ExtResource("5")
+character_path = "uid://bb8w5jbfyil5c"
+
+[node name="spectator" type="Marker2D" parent="."]
+position = Vector2(248, 253)
+scale = Vector2(1e-05, 1e-05)
+script = ExtResource("5")
+character_path = "uid://bragoy3tisav2"
+
+[node name="InitialPosition" type="Marker2D" parent="."]
+position = Vector2(246, 256)
+
+[node name="animated_sprite_2d" type="AnimatedSprite2D" parent="."]
+position = Vector2(-112, 248)
+sprite_frames = SubResource("SpriteFrames_rvnx1")
+autoplay = "default"
+centered = false
+
+[node name="color_rect" type="ColorRect" parent="."]
+z_index = 1
+offset_left = -584.0
+offset_top = -488.0
+offset_right = 2248.0
+offset_bottom = 1464.0
+color = Color(0, 0, 0, 1)
+
+[node name="animation_player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_de0jq")
+}

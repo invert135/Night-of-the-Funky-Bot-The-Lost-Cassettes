@@ -1,0 +1,141 @@
+[gd_scene load_steps=7 format=4 uid="uid://w4x38w0bt6n1"]
+
+[ext_resource type="Script" uid="uid://c7iq5ek2ivhku" path="res://scenes/menus/options/sections/interface.gd" id="1"]
+[ext_resource type="Script" uid="uid://dpnfmug35vwfs" path="res://scenes/menus/options/number_option.gd" id="2"]
+[ext_resource type="Script" uid="uid://b6ydf4mbyjiwc" path="res://scenes/interface/alphabet.gd" id="3"]
+[ext_resource type="Script" uid="uid://1xupndy1w5yk" path="res://scenes/menus/options/checkbox_option.gd" id="4"]
+[ext_resource type="SpriteFrames" uid="uid://dfv5k6fikmo5r" path="res://resources/images/menus/options/checkbox.res" id="5"]
+[ext_resource type="Script" uid="uid://xcwf8fppek0h" path="res://scripts/animated_sprite.gd" id="6"]
+
+[node name="interface" type="Node2D" node_paths=PackedStringArray("options")]
+position = Vector2(-320, 0)
+script = ExtResource("1")
+options = [NodePath("splash_alpha"), NodePath("sustain_layer"), NodePath("cpu_strums_press"), NodePath("scene_transitions"), NodePath("simple_pause_blur"), NodePath("pause_blur")]
+max_distance = -300.0
+
+[node name="splash_alpha" type="Node2D" parent="." node_paths=PackedStringArray("root")]
+position = Vector2(171, -183)
+script = ExtResource("2")
+section = &"interface"
+key = &"note_splash_alpha"
+ranged = true
+minimum = 0.0
+maximum = 100.0
+root = NodePath("..")
+PREVIEW = ""
+
+[node name="label" type="Node2D" parent="splash_alpha"]
+position = Vector2(-140, 0)
+script = ExtResource("3")
+text = "SPLASH ALPHA:"
+centered = true
+
+[node name="value" type="Node2D" parent="splash_alpha"]
+position = Vector2(179, -34)
+script = ExtResource("3")
+text = "0"
+
+[node name="sustain_layer" type="Node2D" parent="."]
+position = Vector2(210, -90)
+script = ExtResource("4")
+section = &"interface"
+key = &"sustain_layer"
+strings = ["above", "below"]
+
+[node name="alphabet" type="Node2D" parent="sustain_layer"]
+script = ExtResource("3")
+text = "sustains below strums"
+centered = true
+
+[node name="checkbox" type="AnimatedSprite2D" parent="sustain_layer"]
+position = Vector2(563, -62)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"selected"
+offset = Vector2(-5, -0.13)
+script = ExtResource("6")
+
+[node name="cpu_strums_press" type="Node2D" parent="."]
+position = Vector2(56, 76)
+script = ExtResource("4")
+section = &"interface"
+key = &"cpu_strums_press"
+
+[node name="alphabet" type="Node2D" parent="cpu_strums_press"]
+script = ExtResource("3")
+text = "cpu strum glow"
+centered = true
+
+[node name="checkbox" type="AnimatedSprite2D" parent="cpu_strums_press"]
+position = Vector2(413, -62)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"selected"
+offset = Vector2(-5, -0.13)
+script = ExtResource("6")
+
+[node name="scene_transitions" type="Node2D" parent="."]
+position = Vector2(119, 176)
+script = ExtResource("4")
+section = &"interface"
+key = &"scene_transitions"
+
+[node name="alphabet" type="Node2D" parent="scene_transitions"]
+script = ExtResource("3")
+text = "scene transitions"
+centered = true
+
+[node name="checkbox" type="AnimatedSprite2D" parent="scene_transitions"]
+position = Vector2(472, -62)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"selected"
+offset = Vector2(-5, -0.13)
+script = ExtResource("6")
+
+[node name="simple_pause_blur" type="Node2D" parent="."]
+position = Vector2(122, 344)
+script = ExtResource("4")
+section = &"interface"
+key = &"simple_pause_blur"
+
+[node name="alphabet" type="Node2D" parent="simple_pause_blur"]
+script = ExtResource("3")
+text = "simple pause blur"
+centered = true
+
+[node name="checkbox" type="AnimatedSprite2D" parent="simple_pause_blur"]
+position = Vector2(475, 77)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5")
+animation = &"selected"
+offset = Vector2(-5, -35)
+script = ExtResource("6")
+
+[node name="pause_blur" type="Node2D" parent="." node_paths=PackedStringArray("root")]
+position = Vector2(127, 436)
+script = ExtResource("2")
+section = &"interface"
+key = &"pause_blur"
+ranged = true
+minimum = 0.0
+maximum = 100.0
+value_suffix = &" percent"
+root = NodePath("..")
+PREVIEW = ""
+
+[node name="label" type="Node2D" parent="pause_blur"]
+position = Vector2(-140, 0)
+script = ExtResource("3")
+text = "PAUSE BLUR:"
+centered = true
+
+[node name="value" type="Node2D" parent="pause_blur"]
+position = Vector2(124, -34)
+script = ExtResource("3")
+text = "0"
+
+[connection signal="animation_finished" from="sustain_layer/checkbox" to="sustain_layer" method="_on_checkbox_animation_finished"]
+[connection signal="animation_finished" from="cpu_strums_press/checkbox" to="cpu_strums_press" method="_on_checkbox_animation_finished"]
+[connection signal="animation_finished" from="scene_transitions/checkbox" to="scene_transitions" method="_on_checkbox_animation_finished"]
+[connection signal="animation_finished" from="simple_pause_blur/checkbox" to="simple_pause_blur" method="_on_checkbox_animation_finished"]

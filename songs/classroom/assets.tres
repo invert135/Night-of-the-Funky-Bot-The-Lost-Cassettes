@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SongAssets" load_steps=6 format=4 uid="uid://cc70nmvwphefy"]
+
+[ext_resource type="PackedScene" uid="uid://brg2h7kilj5nr" path="res://scenes/game/assets/characters/liz.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bu44d2he2dxm3" path="res://scenes/game/assets/characters/bf.tscn" id="2"]
+[ext_resource type="Script" uid="uid://dk2lxfhv5lvf4" path="res://scripts/resources/song_assets.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://dl5pyvqac1gog" path="res://scenes/game/assets/characters/gfPixel.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://c7o3rwhp1va67" path="res://scenes/game/assets/stages/trueAmserForest.tscn" id="5"]
+
+[resource]
+script = ExtResource("3")
+player = ExtResource("2")
+spectator = ExtResource("4")
+opponent = ExtResource("1")
+stage = ExtResource("5")
+hud = null
+hud_skin = null
+player_skin = null
+opponent_skin = null
+scripts = []

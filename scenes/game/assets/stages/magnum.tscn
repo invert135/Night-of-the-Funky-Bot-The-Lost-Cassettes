@@ -1,0 +1,1356 @@
+[gd_scene load_steps=47 format=4 uid="uid://ckbm4nubgq8dk"]
+
+[ext_resource type="Script" uid="uid://c2mxnvtblory2" path="res://scenes/game/assets/stages/terminus.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d141xneial7yj" path="res://resources/2dSprites/SpaceTimeShrine/magnumBack1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dthn4jhgja867" path="res://resources/2dSprites/solarCity/SkyNoMountains.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ibyk5lpqekoc" path="res://resources/2dSprites/amserForest/asmerBackgroundMoon.png" id="4"]
+[ext_resource type="Shader" uid="uid://f4h16xehdp8d" path="res://resources/shaders/distort.gdshader" id="5"]
+[ext_resource type="Texture2D" uid="uid://c78opy8jlkdtc" path="res://resources/2dSprites/SpaceTimeShrine/magnumBack.png" id="6"]
+[ext_resource type="Shader" uid="uid://b8bh24l4hv6xn" path="res://resources/shaders/clouds.gdshader" id="7"]
+[ext_resource type="Shader" uid="uid://d236qt6mjnrs0" path="res://resources/shaders/planet.gdshader" id="8"]
+[ext_resource type="Shader" uid="uid://ckmmxd3jtb8s7" path="res://resources/shaders/speedLines.gdshader" id="9"]
+[ext_resource type="Shader" uid="uid://d2lcbil566di0" path="res://resources/shaders/speedLines2.gdshader" id="10"]
+[ext_resource type="Texture2D" uid="uid://bo1bhu1cc4w5v" path="res://resources/2dSprites/solarCity/MountainsAlt.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://ohrlmgibtlf4" path="res://resources/2dSprites/amserForest/amserMountains.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://bi682u6o5kdpr" path="res://resources/2dSprites/solarCity/Buildings (2).png" id="13"]
+[ext_resource type="Texture2D" uid="uid://d2uvluemeu7ag" path="res://resources/2dSprites/amserForest/amserGroundBack.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://pnssradq3nnc" path="res://resources/2dSprites/SpaceTimeShrine/magnum.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://d3evldmt4llhb" path="res://resources/2dSprites/solarCity/solarCity.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://cmn4cdwcpau01" path="res://resources/2dSprites/amserForest/amserForestGround.png" id="17"]
+[ext_resource type="Script" uid="uid://dvnwbtnvi747m" path="res://scenes/game/assets/stages/character_preview.gd" id="18"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t062e"]
+shader = ExtResource("5")
+shader_parameter/amplitude_x = 0.05
+shader_parameter/amplitude_y = 0.05
+shader_parameter/frequency = 7.5
+shader_parameter/speed = 0.2
+shader_parameter/overlay_color = Color(1, 1, 1, 0)
+shader_parameter/texture_size = Vector2(480, 270)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecq3r"]
+shader = ExtResource("7")
+shader_parameter/transparency = 0.0
+shader_parameter/color0 = Color(0.223529, 0, 1, 0.12549)
+shader_parameter/color1 = Color(0.446828, 0.246577, 0.827709, 1)
+shader_parameter/color2 = Color(0.552748, 0.335741, 0.934884, 1)
+shader_parameter/color3 = Color(0.684255, 0.407731, 0.924439, 1)
+shader_parameter/Direction = Vector2(1, 0)
+shader_parameter/Speed = 28.0
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/thresholds = PackedFloat32Array(0.6, 0.67, 0)
+shader_parameter/OCTAVE = 6
+shader_parameter/pixel_size = 640
+shader_parameter/dithering = 1.95
+
+[sub_resource type="Animation" id="Animation_ecq3r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("color_rect:material:shader_parameter/transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite_2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("color_rect:material:shader_parameter/Speed")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [28.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite_2:material:shader_parameter/overlay_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("color_rect_2:material:shader_parameter/opacity")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("color_rect_2:material:shader_parameter/speed")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("color_rect_3:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SpeedLines2:material:shader_parameter/opacity")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../front:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SpeedLines2:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("color_rect_3:material:shader_parameter/opacity")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("SolarCityBack:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../front_2:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("color_rect:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../backdrop_2/sprite:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Moon:material:shader_parameter/opacity")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../backdrop_2/sprite:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("color_rect_3:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(424, 264)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Moon:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(720, 264)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../backdrop_3/sprite:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../backdrop_3/sprite:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("color_rect_4:color")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("color_rect_4:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../backdrop_3/amserMountains:modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../backdrop_2/amserGround:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("amserBack:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../front_3:modulate")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ltaii"]
+resource_name = "Speedlines2"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeedLines2:material:shader_parameter/opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.03333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../front:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeedLines2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("color_rect_3:material:shader_parameter/opacity")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 0.267943),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Moon:material:shader_parameter/opacity")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.41),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_r61ap"]
+resource_name = "Speedlines2Disappear"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeedLines2:material:shader_parameter/opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.03333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeedLines2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("color_rect_3:material:shader_parameter/opacity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.267943),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SolarCityBack:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../front_2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("color_rect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../backdrop_2/sprite:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../backdrop_2/sprite:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.83333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../backdrop_3/sprite:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../backdrop_3/sprite:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.83333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("color_rect_4:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_s7o5x"]
+resource_name = "Speedlines2Disappear2"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeedLines2:material:shader_parameter/opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.03333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeedLines2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.46667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../backdrop_3/amserMountains:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.03272),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../backdrop_2/amserGround:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.03272),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("amserBack:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../front_3:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.03272),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hn11c"]
+resource_name = "SpeedlinesAppear2"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeedLines2:material:shader_parameter/opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.03333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeedLines2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("color_rect_3:material:shader_parameter/opacity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.267943),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SolarCityBack:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../front_2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("color_rect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../backdrop_2/sprite:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../backdrop_2/sprite:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.83333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../backdrop_3/sprite:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../backdrop_3/sprite:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.83333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("color_rect_4:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_y4xoc"]
+resource_name = "cloudsAppear"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("color_rect:material:shader_parameter/transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(0.406127, 0.0947323),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite_2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite_2:material:shader_parameter/overlay_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_42pgh"]
+resource_name = "cloudsDisappear"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("color_rect:material:shader_parameter/transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7.96667),
+"transitions": PackedFloat32Array(0.0947323, 0.406127),
+"update": 0,
+"values": [0.743, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite_2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("color_rect_2:material:shader_parameter/opacity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.03641),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite_2:material:shader_parameter/overlay_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("color_rect_3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("color_rect:material:shader_parameter/Speed")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [28.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Moon:material:shader_parameter/opacity")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.03),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("color_rect_3:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.04),
+"transitions": PackedFloat32Array(0.153893, 1),
+"update": 0,
+"values": [Vector2(392, 264), Vector2(432, 264)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Moon:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.04),
+"transitions": PackedFloat32Array(0.153893, 0.435275),
+"update": 0,
+"values": [Vector2(744, 264), Vector2(704, 264)]
+}
+
+[sub_resource type="Animation" id="Animation_t062e"]
+resource_name = "planetCollide"
+length = 8.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("color_rect:material:shader_parameter/transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(7.96667),
+"transitions": PackedFloat32Array(0.406127),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite_2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("color_rect_2:material:shader_parameter/opacity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite_2:material:shader_parameter/overlay_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("color_rect_3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("color_rect:material:shader_parameter/Speed")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Moon:material:shader_parameter/opacity")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("color_rect_3:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.48),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(432, 264), Vector2(497, 264)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Moon:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.48),
+"transitions": PackedFloat32Array(1, 0.435275),
+"update": 0,
+"values": [Vector2(704, 264), Vector2(640, 264)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("color_rect_4:color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.7, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wp0g7"]
+resource_name = "speedup"
+length = 50.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("color_rect:material:shader_parameter/Speed")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10.2333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [28.0, 185.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("color_rect_2:material:shader_parameter/opacity")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.9, 4.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("color_rect_2:material:shader_parameter/speed")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.12, 9.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.2, 0.2, 0.38]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wp0g7"]
+_data = {
+&"RESET": SubResource("Animation_ecq3r"),
+&"Speedlines2": SubResource("Animation_ltaii"),
+&"Speedlines2Disappear": SubResource("Animation_r61ap"),
+&"Speedlines2Disappear2": SubResource("Animation_s7o5x"),
+&"SpeedlinesAppear2": SubResource("Animation_hn11c"),
+&"cloudsAppear": SubResource("Animation_y4xoc"),
+&"cloudsDisappear": SubResource("Animation_42pgh"),
+&"planetCollide": SubResource("Animation_t062e"),
+&"speedup": SubResource("Animation_wp0g7")
+}
+
+[sub_resource type="Gradient" id="Gradient_r61ap"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.497159)
+colors = PackedColorArray(0.389213, 0.808628, 0.198472, 1, 0.105745, 0.260461, 0.773405, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7153h"]
+gradient = SubResource("Gradient_r61ap")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r61ap"]
+frequency = 0.018
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_42pgh"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_r61ap")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n0j5c"]
+shader = ExtResource("8")
+shader_parameter/pixelation = 120.0
+shader_parameter/radius = 0.5
+shader_parameter/rotate_x = 90.0
+shader_parameter/rotate_y = 30.0
+shader_parameter/rotation_speed = 0.02
+shader_parameter/sun_direction = Vector3(1, -0.065, -1.905)
+shader_parameter/sun_strength = 2.7
+shader_parameter/terrain_map = SubResource("NoiseTexture3D_42pgh")
+shader_parameter/terrain_colors = SubResource("GradientTexture1D_7153h")
+shader_parameter/opacity = 1.0
+
+[sub_resource type="Gradient" id="Gradient_42pgh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.502841)
+colors = PackedColorArray(0.599676, 0.670406, 0.68001, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n0j5c"]
+gradient = SubResource("Gradient_42pgh")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2cs08"]
+frequency = 0.0256
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_uyig2"]
+noise = SubResource("FastNoiseLite_2cs08")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hn11c"]
+shader = ExtResource("8")
+shader_parameter/pixelation = 150.0
+shader_parameter/radius = 0.5
+shader_parameter/rotate_x = 90.0
+shader_parameter/rotate_y = 30.0
+shader_parameter/rotation_speed = 0.0
+shader_parameter/sun_direction = Vector3(1, -0.065, -1.905)
+shader_parameter/sun_strength = 2.7
+shader_parameter/terrain_map = SubResource("NoiseTexture3D_uyig2")
+shader_parameter/terrain_colors = SubResource("GradientTexture2D_n0j5c")
+shader_parameter/opacity = 0.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_t062e"]
+frequency = 0.0373
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ltaii"]
+noise = SubResource("FastNoiseLite_t062e")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7153h"]
+shader = ExtResource("9")
+shader_parameter/noise = SubResource("NoiseTexture2D_ltaii")
+shader_parameter/line_color_a = Color(0.564706, 0.6, 1, 1)
+shader_parameter/line_color_b = Color(0.156863, 0.878431, 0.866667, 1)
+shader_parameter/back_color = Color(0.698039, 0.415686, 1, 1)
+shader_parameter/line_threshold = 0.58
+shader_parameter/speed = 0.2
+shader_parameter/line_length = 20.0
+shader_parameter/angle = 180.0
+shader_parameter/opacity = 0.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_42pgh"]
+noise_type = 0
+frequency = 0.1815
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hn11c"]
+noise = SubResource("FastNoiseLite_42pgh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2cs08"]
+shader = ExtResource("10")
+shader_parameter/noise = SubResource("NoiseTexture2D_hn11c")
+shader_parameter/line_color = Color(0.540318, 0.800949, 0.784006, 1)
+shader_parameter/background_color = Color(0.318391, 0.630666, 0.841676, 1)
+shader_parameter/line_count = 1.05
+shader_parameter/line_density = 0.574
+shader_parameter/line_faloff = 0.0
+shader_parameter/mask_size = 1.0
+shader_parameter/mask_edge = 0.114
+shader_parameter/line_length = 0.0
+shader_parameter/animation_speed = 13.964
+shader_parameter/opacity = 0.0
+
+[node name="stage" type="Node2D"]
+script = ExtResource("1")
+camera_speed = 1.5
+
+[node name="backdrop" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+
+[node name="sprite" type="Sprite2D" parent="backdrop"]
+position = Vector2(224, 72)
+texture = ExtResource("2")
+centered = false
+
+[node name="SolarCityBack" type="Sprite2D" parent="backdrop"]
+visible = false
+position = Vector2(336, 232)
+texture = ExtResource("3")
+centered = false
+
+[node name="amserBack" type="Sprite2D" parent="backdrop"]
+visible = false
+position = Vector2(472, 256)
+texture = ExtResource("4")
+centered = false
+
+[node name="sprite_2" type="Sprite2D" parent="backdrop"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_t062e")
+position = Vector2(336, 258)
+texture = ExtResource("6")
+centered = false
+
+[node name="color_rect" type="ColorRect" parent="backdrop"]
+material = SubResource("ShaderMaterial_ecq3r")
+offset_left = 24.0
+offset_top = -8.0
+offset_right = 984.0
+offset_bottom = 532.0
+
+[node name="animation_player" type="AnimationPlayer" parent="backdrop"]
+libraries = {
+&"": SubResource("AnimationLibrary_wp0g7")
+}
+
+[node name="color_rect_3" type="ColorRect" parent="backdrop"]
+visible = false
+material = SubResource("ShaderMaterial_n0j5c")
+offset_left = 424.0
+offset_top = 264.0
+offset_right = 568.0
+offset_bottom = 408.0
+
+[node name="Moon" type="ColorRect" parent="backdrop"]
+material = SubResource("ShaderMaterial_hn11c")
+offset_left = 720.0
+offset_top = 264.0
+offset_right = 864.0
+offset_bottom = 408.0
+
+[node name="color_rect_2" type="ColorRect" parent="backdrop"]
+material = SubResource("ShaderMaterial_7153h")
+offset_top = 258.0
+offset_right = 1280.0
+offset_bottom = 485.0
+
+[node name="color_rect_4" type="ColorRect" parent="backdrop"]
+offset_right = 1184.0
+offset_bottom = 656.0
+color = Color(1, 1, 1, 0)
+
+[node name="SpeedLines2" type="ColorRect" parent="backdrop"]
+visible = false
+material = SubResource("ShaderMaterial_2cs08")
+offset_left = 280.0
+offset_right = 1000.0
+offset_bottom = 720.0
+
+[node name="backdrop_3" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(-56, -64)
+
+[node name="sprite" type="Sprite2D" parent="backdrop_3"]
+visible = false
+position = Vector2(320, 208)
+texture = ExtResource("11")
+centered = false
+
+[node name="amserMountains" type="Sprite2D" parent="backdrop_3"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(824, 192)
+scale = Vector2(-1, 1)
+texture = ExtResource("12")
+centered = false
+
+[node name="backdrop_2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 0.25)
+scroll_offset = Vector2(74, 16)
+
+[node name="sprite" type="Sprite2D" parent="backdrop_2"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-448, 120)
+texture = ExtResource("13")
+centered = false
+
+[node name="amserGround" type="Sprite2D" parent="backdrop_2"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(256, 160)
+texture = ExtResource("14")
+centered = false
+
+[node name="front" type="Sprite2D" parent="."]
+position = Vector2(-96, -16)
+texture = ExtResource("15")
+centered = false
+
+[node name="front_2" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-148, -13)
+texture = ExtResource("16")
+centered = false
+
+[node name="front_3" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-167, -135)
+texture = ExtResource("17")
+centered = false
+
+[node name="player" type="Marker2D" parent="."]
+position = Vector2(210, 275)
+scale = Vector2(-1, 1)
+script = ExtResource("18")
+character_path = "uid://bb88liprptowk"
+flipped = true
+
+[node name="opponent" type="Marker2D" parent="."]
+position = Vector2(74, 258)
+script = ExtResource("18")
+character_path = "uid://bb8w5jbfyil5c"
+
+[node name="spectator" type="Marker2D" parent="."]
+position = Vector2(72, 104)
+scale = Vector2(1e-05, 1e-05)
+script = ExtResource("18")
+character_path = "uid://bragoy3tisav2"
+
+[node name="InitialPosition" type="Marker2D" parent="."]
+position = Vector2(48, 104)

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SongAssets" load_steps=5 format=4 uid="uid://qq0vmf8hpjwv"]
+
+[ext_resource type="PackedScene" uid="uid://bb8w5jbfyil5c" path="res://scenes/game/assets/characters/lane.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bb88liprptowk" path="res://scenes/game/assets/characters/picoPixel.tscn" id="2"]
+[ext_resource type="Script" uid="uid://dk2lxfhv5lvf4" path="res://scripts/resources/song_assets.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://b0ncnnsgbxk5t" path="res://scenes/game/assets/stages/test_lane.tscn" id="4"]
+
+[resource]
+script = ExtResource("3")
+player = ExtResource("2")
+spectator = null
+opponent = ExtResource("1")
+stage = ExtResource("4")
+hud = null
+hud_skin = null
+player_skin = null
+opponent_skin = null
+scripts = []

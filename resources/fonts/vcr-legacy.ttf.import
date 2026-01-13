@@ -1,0 +1,15 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://bwdbpvqa8g3me"
+path="res://.godot/imported/vcr-legacy.ttf-b2ba20689e3769df544b793e835f648c.fontdata"
+
+[deps]
+
+source_file="res://resources/fonts/vcr-legacy.ttf"
+dest_files=["res://.godot/imported/vcr-legacy.ttf-b2ba20689e3769df544b793e835f648c.fontdata"]
+
+[params]
+
+dummy_value_ignore_me=0

@@ -1,0 +1,15 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://b35behb81sruj"
+path="res://.godot/imported/MunroSmall-wPZw.ttf-253937ed85770ece4779d880e7741994.fontdata"
+
+[deps]
+
+source_file="res://resources/fonts/MunroSmall-wPZw.ttf"
+dest_files=["res://.godot/imported/MunroSmall-wPZw.ttf-253937ed85770ece4779d880e7741994.fontdata"]
+
+[params]
+
+dummy_value_ignore_me=0

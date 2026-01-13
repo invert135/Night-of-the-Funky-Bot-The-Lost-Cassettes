@@ -1,0 +1,202 @@
+[gd_scene load_steps=16 format=4 uid="uid://c3vurfn8hg712"]
+
+[ext_resource type="Script" uid="uid://wog8xc40lmtx" path="res://scenes/game/assets/stages/nightclub.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dousbirbnws14" path="res://resources/2dSprites/jet_city/Stars.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dymffe2le1khw" path="res://resources/2dSprites/jet_city/buildings.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dck4bj7cbuf81" path="res://resources/2dSprites/jet_city/nightClub.png" id="4"]
+[ext_resource type="Shader" uid="uid://for0fvkquns8" path="res://resources/shaders/earthboundBack.gdshader" id="5"]
+[ext_resource type="Texture2D" uid="uid://ccdn8aqdlc478" path="res://resources/2dSprites/gradient.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bulrrwfnj1yi" path="res://resources/2dSprites/crazybackTest.png" id="7"]
+[ext_resource type="PackedScene" uid="uid://d0ce15jljjn48" path="res://scenes/game/assets/characters/npcs.tscn" id="8"]
+[ext_resource type="Script" uid="uid://dvnwbtnvi747m" path="res://scenes/game/assets/stages/character_preview.gd" id="9"]
+[ext_resource type="Shader" uid="uid://cqd3rip4urg5p" path="res://resources/shaders/vhs.gdshader" id="10"]
+[ext_resource type="Shader" uid="uid://1h8an73q2gla" path="res://resources/shaders/crt.gdshader" id="11"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6xsa8"]
+shader = ExtResource("5")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.075
+shader_parameter/frequency = 10.0
+shader_parameter/speed = 0.73
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(0, 0)
+shader_parameter/scrolling_speed = 0.08
+shader_parameter/enable_palette_cycling = true
+shader_parameter/palette = ExtResource("6")
+shader_parameter/palette_speed = 0.08
+
+[sub_resource type="Environment" id="Environment_8y0pn"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.23
+glow_strength = 1.82
+glow_blend_mode = 0
+glow_hdr_scale = 3.75
+glow_hdr_luminance_cap = 19.66
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4w1g3"]
+shader = ExtResource("10")
+shader_parameter/wiggle = 0.03
+shader_parameter/wiggle_speed = 25.0
+shader_parameter/smear = 0.272
+shader_parameter/blur_samples = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_srg5p"]
+shader = ExtResource("11")
+shader_parameter/resolution = Vector2(960, 540)
+shader_parameter/scan_line_amount = 1.0
+shader_parameter/warp_amount = 0.0
+shader_parameter/noise_amount = 0.0
+shader_parameter/interference_amount = 0.2
+shader_parameter/grille_amount = 0.1
+shader_parameter/grille_size = 1.0
+shader_parameter/vignette_amount = 0.6
+shader_parameter/vignette_intensity = 0.322
+shader_parameter/aberation_amount = 0.0
+shader_parameter/roll_line_amount = 0.0
+shader_parameter/roll_speed = 1.0
+shader_parameter/scan_line_strength = -8.0
+shader_parameter/pixel_strength = -2.0
+
+[node name="stage" type="Node2D" node_paths=PackedStringArray("initialPosition")]
+script = ExtResource("1")
+initialPosition = NodePath("InitialPosition")
+camera_speed = 1.5
+
+[node name="backdrop" type="Parallax2D" parent="."]
+visible = false
+scroll_scale = Vector2(0, 0)
+
+[node name="sprite" type="Sprite2D" parent="backdrop"]
+position = Vector2(416, 248)
+texture = ExtResource("2")
+centered = false
+
+[node name="backdrop_2" type="Parallax2D" parent="."]
+visible = false
+scroll_scale = Vector2(0.35, 0.35)
+
+[node name="sprite" type="Sprite2D" parent="backdrop_2"]
+position = Vector2(-120, 128)
+texture = ExtResource("3")
+centered = false
+
+[node name="front" type="Sprite2D" parent="."]
+modulate = Color(1.2, 1.2, 1.2, 1)
+position = Vector2(-75, -21)
+texture = ExtResource("4")
+centered = false
+
+[node name="crazyback_test" type="Sprite2D" parent="front"]
+modulate = Color(1.2, 1.2, 1.2, 1)
+z_index = -2
+material = SubResource("ShaderMaterial_6xsa8")
+position = Vector2(327.386, 227.273)
+scale = Vector2(1.63125, 0.190909)
+texture = ExtResource("7")
+
+[node name="crazyback_test_2" type="Sprite2D" parent="front"]
+modulate = Color(1.2, 1.2, 1.2, 1)
+z_index = -2
+material = SubResource("ShaderMaterial_6xsa8")
+position = Vector2(128.182, 156.731)
+scale = Vector2(0.563636, 0.314073)
+texture = ExtResource("7")
+
+[node name="crazyback_test_3" type="Sprite2D" parent="front"]
+modulate = Color(1.2, 1.2, 1.2, 1)
+z_index = -2
+material = SubResource("ShaderMaterial_6xsa8")
+position = Vector2(522.727, 156.731)
+scale = Vector2(0.563636, 0.314073)
+texture = ExtResource("7")
+
+[node name="world_environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8y0pn")
+
+[node name="npcs_5" parent="." instance=ExtResource("8")]
+position = Vector2(338, 299)
+animation = &"nFive"
+
+[node name="npcs_6" parent="." instance=ExtResource("8")]
+position = Vector2(115, 307)
+animation = &"nSix"
+
+[node name="npcs_7" parent="." instance=ExtResource("8")]
+position = Vector2(354, 287)
+animation = &"nSeven"
+
+[node name="npcs_8" parent="." instance=ExtResource("8")]
+position = Vector2(157, 278)
+animation = &"nEight"
+
+[node name="bf" parent="." instance=ExtResource("8")]
+visible = false
+position = Vector2(291, 294)
+animation = &"bf"
+bopsToTheBeat = false
+
+[node name="pico" parent="." instance=ExtResource("8")]
+position = Vector2(126, 284)
+animation = &"pico"
+bopsToTheBeat = false
+
+[node name="player" type="Marker2D" parent="."]
+position = Vector2(312, 296)
+scale = Vector2(-1, 1)
+script = ExtResource("9")
+character_path = "uid://bb8w5jbfyil5c"
+
+[node name="opponent" type="Marker2D" parent="."]
+position = Vector2(176, 296)
+script = ExtResource("9")
+character_path = "uid://bb8w5jbfyil5c"
+
+[node name="spectator" type="Marker2D" parent="."]
+position = Vector2(296, 251)
+script = ExtResource("9")
+character_path = "uid://bgx7quo3nem84"
+
+[node name="InitialPosition" type="Marker2D" parent="."]
+position = Vector2(272, 248)
+
+[node name="canvas_layer" type="CanvasLayer" parent="."]
+
+[node name="color_rect" type="ColorRect" parent="canvas_layer"]
+material = SubResource("ShaderMaterial_4w1g3")
+offset_right = 1280.0
+offset_bottom = 719.0
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="back_buffer_copy" type="BackBufferCopy" parent="canvas_layer"]
+position = Vector2(642, 366)
+scale = Vector2(6.46, 3.7)
+copy_mode = 2
+rect = Rect2(960, 540, 200, 200)
+
+[node name="color_rect_2" type="ColorRect" parent="canvas_layer"]
+material = SubResource("ShaderMaterial_srg5p")
+offset_right = 1288.0
+offset_bottom = 728.0
+
+[node name="npcs" parent="." instance=ExtResource("8")]
+position = Vector2(186, 273)
+animation = &"nOnes"
+frame_progress = 0.346946
+
+[node name="npcs_2" parent="." instance=ExtResource("8")]
+position = Vector2(213, 276)
+animation = &"nTwo"
+
+[node name="npcs_3" parent="." instance=ExtResource("8")]
+position = Vector2(366, 284)
+animation = &"nThree"
+
+[node name="npcs_4" parent="." instance=ExtResource("8")]
+position = Vector2(246, 290)
+animation = &"nFour"
+
+[node name="npcs_9" parent="." instance=ExtResource("8")]
+position = Vector2(147, 302)

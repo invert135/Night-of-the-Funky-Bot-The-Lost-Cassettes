@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SongAssets" load_steps=5 format=4 uid="uid://j44835v5skg2"]
+
+[ext_resource type="PackedScene" uid="uid://bb8w5jbfyil5c" path="res://scenes/game/assets/characters/lane.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dk2lxfhv5lvf4" path="res://scripts/resources/song_assets.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bgx7quo3nem84" path="res://scenes/game/assets/characters/gfPixelNoSpeakers.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://c3vurfn8hg712" path="res://scenes/game/assets/stages/nightclub.tscn" id="4"]
+
+[resource]
+script = ExtResource("2")
+player = null
+spectator = ExtResource("3")
+opponent = ExtResource("1")
+stage = ExtResource("4")
+hud = null
+hud_skin = null
+player_skin = null
+opponent_skin = null
+scripts = []

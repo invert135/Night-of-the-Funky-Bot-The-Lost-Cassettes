@@ -1,0 +1,15 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://br11pkir6c8as"
+path="res://.godot/imported/mono.ttf-413de2d995524b56f3318c25115ff84e.fontdata"
+
+[deps]
+
+source_file="res://resources/fonts/mono.ttf"
+dest_files=["res://.godot/imported/mono.ttf-413de2d995524b56f3318c25115ff84e.fontdata"]
+
+[params]
+
+dummy_value_ignore_me=0

@@ -1,0 +1,15 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://d1ancxli06sf3"
+path="res://.godot/imported/slkscreb.ttf-8c7ebec63f81a9a1b65cc4764900688d.fontdata"
+
+[deps]
+
+source_file="res://resources/fonts/slkscreb.ttf"
+dest_files=["res://.godot/imported/slkscreb.ttf-8c7ebec63f81a9a1b65cc4764900688d.fontdata"]
+
+[params]
+
+dummy_value_ignore_me=0

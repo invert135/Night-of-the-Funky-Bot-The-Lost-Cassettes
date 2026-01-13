@@ -1,0 +1,42 @@
+GDRE Tools v1.0.2
+Windows 10.0.26200, Intel(R) UHD Graphics 620, opengl3
+Opening file: C:/Users/Kenny/Downloads/funkybotthelostcassettes/Night of the Funky Bot.exe
+WARNING: Could not find embedded pck in EXE, found pck file, loading from: C:/Users/Kenny/Downloads/funkybotthelostcassettes/Night of the Funky Bot.exe
+   at: GDRESettings::load_project (modules\gdsdecomp\utility\gdre_settings.cpp:614)
+Loaded 659 imported files
+Detected Engine Version: 4.4.0
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Verified 1458 files, no errors detected!
+Extracted 1458 files, no errors detected!
+Recreating plugin configs...
+Found matching plugin in cache: ffmpeg, version: autobuild-2023-12-04-05-43, download url: https://github.com/EIRTeam/EIRTeam.FFmpeg/releases/download/autobuild-2023-12-04-05-43/eirteam-ffmpeg-72b1030.zip
+Loading resource strings, this may take a while!!
+Resource strings loaded!
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     133
+Failed scripts:                         0
+Imported resources for export session:  659
+Successfully converted:                 659
+Lossy:                                  9
+Rewrote metadata:                       377
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.4.0 to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

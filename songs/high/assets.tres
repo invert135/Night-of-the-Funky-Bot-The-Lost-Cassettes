@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SongAssets" load_steps=5 format=4 uid="uid://vs7hbvr4nd7g"]
+
+[ext_resource type="Script" uid="uid://dk2lxfhv5lvf4" path="res://scripts/resources/song_assets.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://pamgcrhjeksi" path="res://scenes/game/assets/characters/spame.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://ompriimpany0" path="res://scenes/game/assets/characters/bfStarCat.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://ckbm4nubgq8dk" path="res://scenes/game/assets/stages/magnum.tscn" id="4"]
+
+[resource]
+script = ExtResource("1")
+player = ExtResource("3")
+spectator = null
+opponent = ExtResource("2")
+stage = ExtResource("4")
+hud = null
+hud_skin = null
+player_skin = null
+opponent_skin = null
+scripts = []
+metadata/_custom_type_script = ExtResource("1")

@@ -1,0 +1,15 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://oduwp7qlyk5"
+path="res://.godot/imported/DigitalDisco.ttf-f61720a13fde56c87665c71ed12dde74.fontdata"
+
+[deps]
+
+source_file="res://resources/fonts/DigitalDisco.ttf"
+dest_files=["res://.godot/imported/DigitalDisco.ttf-f61720a13fde56c87665c71ed12dde74.fontdata"]
+
+[params]
+
+dummy_value_ignore_me=0
